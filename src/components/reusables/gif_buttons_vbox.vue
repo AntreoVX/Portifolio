@@ -172,7 +172,6 @@ function getOffsetX(item: GifMenuItem, index: number) {
   transform           : translate3d(calc(var(--item-offset-x, 0px) + 6px), 0, 0);
   will-change         : transform;
 }
-
 @media (max-width: 768px) {
   .angled-gif-menu {
     display           : block;
@@ -181,14 +180,15 @@ function getOffsetX(item: GifMenuItem, index: number) {
 
   .menu-list {
     align-items       : center;
-    gap               : clamp(8px, 2.5vw, 14px);
+    gap               : clamp(6px, 2vw, 12px);
   }
 
   .menu-item,
   .menu-item:hover,
   .menu-item:focus-within {
     width             : 100%;
-    max-width         : 360px;
+    max-width         : 240px;
+    height            : auto;
     transform         : none;
     will-change       : auto;
   }

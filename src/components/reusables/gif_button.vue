@@ -325,16 +325,21 @@ const buttonStyle = computed(() => ({
   .gif-menu-btn:not(:disabled):hover,
   .gif-menu-btn:not(:disabled):focus-visible {
     --btn-angle       : 0deg;
+    display           : inline-grid;
+    place-items       : center;
     width             : 100%;
+    height            : auto;
     max-width         : 100%;
-    max-height        : clamp(64px, 18vw, 90px);
+    max-height        : none;
     transform         : rotate(0deg);
   }
 
   .layer img {
     width             : 100%;
+    height            : auto;
     max-width         : 100%;
-    max-height        : 100%;
+    max-height        : none;
+    object-fit        : contain;
   }
 
   .side-cursor {
