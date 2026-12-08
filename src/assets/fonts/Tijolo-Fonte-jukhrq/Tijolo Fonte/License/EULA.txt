@@ -1,0 +1,118 @@
+CONTRATO DE LICENÇA DE USUÁRIO FINAL (EULA)
+==============================================
+VERSÃO PORTUGUÊS
+==============================================
+
+Este contrato estabelece as condições de uso das Fontes Digitais desenvolvidas e/ou distribuídas pela BUTA, nome fantasia da JV DE OLIVEIRA ROSA, pessoa jurídica inscrita no CNPJ 40.700.360/0001-10, com sede em Taubaté/SP, disponível para contato através do e-mail contato@buta.me e do site www.buta.me.
+
+Este contrato entra em vigor no momento em que você aceita os termos ou inicia o download da Fonte Digital. Se não concordar com qualquer regra abaixo, você não deve baixar, instalar ou usar a fonte.
+
+1. DEFINIÇÕES
+Fonte Digital: Refere-se ao arquivo da fonte "Tijolo", disponibilizado nos formatos TTF, OTF ou WOFF.
+
+2. O QUE VOCÊ PODE E NÃO PODE FAZER (LICENÇAS)
+2.1 Onde esta licença NÃO se aplica
+- Esta licença padrão não permite o uso da fonte em:
+- Games e jogos eletrônicos.
+- Produções audiovisuais (TV, Cinema).
+- Transmissões ao vivo ou plataformas de streaming.
+
+Precisa usar nesses formatos? Entre em contato para uma licença complementar. O uso nesses meios sem autorização prévia e formal é proibido.
+
+2.2 Uso em Desktop, Web e Apps
+A licença cobre toda a família da fonte (todos os pesos e estilos).
+- Web: Não limitamos o número de visualizações de página (pageviews).
+- Hospedagem: Você deve hospedar os arquivos em seu próprio servidor (self-hosting). É proibido o uso de links externos ou CDNs públicas.
+
+2.3 Como o preço é definido
+O valor da licença é calculado com base no número total de funcionários da sua empresa, conforme selecionado no momento da compra (checkout).
+
+3. QUANDO VOCÊ PRECISA FALAR CONOSCO (contato@buta.me)
+Alguns usos exigem uma licença especial e personalizada. Fale conosco se precisar de:
+- Uso em vídeo, TV ou transmissões.
+- Licença Corporativa (muitos usuários na mesma organização).
+- Embutir a fonte em softwares comerciais ou templates para revenda.
+
+4. PROPRIEDADE DA FONTE
+Nós estamos te concedendo o direito de uso (licença), mas a propriedade intelectual e os direitos autorais da fonte continuam sendo da LICENCIANTE. Esta licença é não exclusiva e você não pode transferi-la para terceiros.
+
+5. REGRAS DE USO E PROIBIÇÕES
+- Proibições Gerais: Você não pode vender, redistribuir, dar a fonte a terceiros ou tentar "quebrar" o código do arquivo (engenharia reversa).
+- Logotipos: Você pode criar logotipos com a fonte. É permitido converter as letras em desenho (curvas) e editá-las. Atenção: Ao entregar o projeto, envie apenas o desenho vetorizado. Se o seu cliente quiser instalar a fonte no computador dele, ele precisará comprar uma licença própria.
+- Inteligência Artificial (IA): É estritamente proibido usar a fonte para treinar modelos de IA ou sistemas de machine learning.
+- Conversão de Formatos: Não é permitido converter o arquivo (ex: transformar TTF em WOFF por conta própria).
+
+6. SEGURANÇA E PARCERIA
+Ao usar a fonte na web, pedimos que adote medidas básicas de segurança para evitar que pessoas mal-intencionadas baixem o arquivo direto do seu site (como desativar o hotlinking). Enxergamos isso como uma parceria de respeito ao trabalho autoral e combate à pirataria.
+
+7. REEMBOLSO E SUPORTE
+Por se tratar de um produto digital entregue instantaneamente, não oferecemos reembolso. Nosso suporte técnico garante a substituição de arquivos caso apresentem qualquer defeito técnico (arquivo corrompido).
+
+8. LEI E FORO
+Este contrato segue as leis brasileiras. Para resolver qualquer disputa legal, fica eleito o foro da Comarca de Taubaté/SP.
+
+
+
+END-USER LICENSE AGREEMENT (EULA)
+==============================================
+ENGLISH VERSION
+==============================================
+
+This agreement establishes the terms of use for the Digital Fonts developed and/or distributed by BUTA (trade name of JV DE OLIVEIRA ROSA), a legal entity registered under CNPJ 40.700.360/0001-10, headquartered in Taubaté/SP, Brazil, available for contact via email at contato@buta.me and through the website www.buta.me.
+
+This agreement becomes effective the moment you accept the terms or begin downloading the Digital Font. If you do not agree with any of the rules below, you must not download, install, or use the font.
+
+1. DEFINITIONS
+Digital Font: Refers to the "Tijolo" font software, provided in TTF, OTF, or WOFF formats.
+
+2. PERMITTED USES AND LIMITATIONS (LICENSES)
+2.1 Where this license DOES NOT apply
+This standard license does not permit the use of the font in:
+
+Games and electronic gaming software.
+
+Audiovisual productions (TV, Cinema).
+
+Live broadcasts or streaming platforms.
+
+Need to use it in these formats? Please contact us for a supplemental license. Using the font in these media without prior formal authorization is prohibited.
+
+2.2 Desktop, Web, and App Use
+The license covers the entire font family (all weights and styles).
+
+Web: We do not limit the number of pageviews.
+
+Hosting: You must host the files on your own server (self-hosting). The use of external links or public CDNs is prohibited.
+
+2.3 Pricing Criteria
+The license fee is calculated based on the total number of employees in your company, as selected at the time of purchase (checkout).
+
+3. WHEN YOU NEED TO CONTACT US (contato@buta.me)
+Certain uses require a specific and customized license. Contact us if you need:
+
+Use in video, TV, or broadcasting.
+
+Corporate Licensing (multiple users within the same organization).
+
+Embedding the font in commercial software or templates for resale.
+
+4. OWNERSHIP
+We are granting you a right of use (license), but the intellectual property and copyrights of the font remain with the LICENSOR. This license is non-exclusive and non-transferable to third parties.
+
+5. USAGE RULES AND PROHIBITIONS
+General Prohibitions: You may not sell, redistribute, share the font with third parties, or attempt to "break" the file's code (reverse engineering).
+
+Logos: You may create logos using the font. You are allowed to convert the letters into outlines (curves) and edit them. Note: When delivering the project to a client, send only the vectorized artwork. If your client wishes to install the font on their own computer, they must purchase their own license.
+
+Artificial Intelligence (AI): It is strictly prohibited to use the Digital Font to train AI models or machine learning systems.
+
+Format Conversion: You are not allowed to convert the files between formats (e.g., converting TTF to WOFF manually).
+
+6. SECURITY AND PARTNERSHIP
+When using the font in a web environment, we ask that you adopt basic security measures to prevent unauthorized downloads (such as disabling hotlinking). We view this as a partnership based on respect for creative work and the fight against piracy.
+
+7. REFUNDS AND SUPPORT
+Due to the nature of digital products delivered instantly, we do not offer refunds. Our technical support is limited to the replacement of files that show any technical defect (corrupted files).
+
+8. GOVERNING LAW AND JURISDICTION
+This contract is governed by Brazilian law. Any legal disputes shall be resolved in the courts of the Judicial District of Taubaté/SP, Brazil.
