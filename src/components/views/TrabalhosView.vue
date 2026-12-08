@@ -1,7 +1,7 @@
 <template>
   <section class="trabalhos-view">
     <img
-      v-if="bgGifSrc"
+      v-if="animationsEnabled && bgGifSrc"
       :src="bgGifSrc"
       alt=""
       aria-hidden="true"
@@ -38,29 +38,23 @@
  * @displayName Trabalhos View
  */
 
+import { onMounted, ref } from 'vue'
+import { useAnimations } from '@/composables/reduced_motion_check'
 import PaletteCard from '@/components/reusables/palette_card.vue'
 
+const { animationsEnabled } = useAnimations()
+
 const trabalhosImagesGlob = import.meta.glob('@/assets/img/trabalhos/*.{png,jpg,jpeg,svg,webp,gif}', {
-  eager: true,
   import: 'default',
 })
 
-/**
- * Resolves an asset filename inside `@/assets/img/trabalhos/` to its bundled URL.
- * @param {string} filename - Target file name.
- * @returns {string} Resolved asset URL or empty string if missing.
- */
-function trabalhosImg(filename) {
-  const entry = Object.entries(trabalhosImagesGlob).find(([path]) => path.endsWith(`/${filename}`))
-  return entry ? entry[1] : ''
-}
+const bgGifSrc = ref('')
 
-const bgGifSrc = trabalhosImg('earthbound-bg-170-169.gif')
-
-const trabalhosItems = [
+const trabalhosItems = ref([
   {
     id          : 'trabalho_1',
-    imageSrc    : trabalhosImg('Fanzine_feirazine.png'),
+    imageSrc    : '',
+    fileName    : 'Fanzine_feirazine.png',
     title       : 'FeiraZine',
     subtitle    : 'Feira cultura e incentivo á leitura',
     tags        : ['Fanzine', 'Produto', '2026'],
@@ -70,7 +64,8 @@ const trabalhosItems = [
   },
   {
     id          : 'trabalho_2',
-    imageSrc    : trabalhosImg('Caluma_EMBALAGEM_Croped.png'),
+    imageSrc    : '',
+    fileName    : 'Caluma_EMBALAGEM_Croped.png',
     title       : 'Embalagem Caluma',
     subtitle    : 'Embalagem reutilizável e design histórico',
     tags        : ['Embalagem', 'BauHaus', '2026'],
@@ -80,7 +75,8 @@ const trabalhosItems = [
   },
   {
     id          : 'trabalho_3',
-    imageSrc    : trabalhosImg('Ser_NAVEGA_Croped.png'),
+    imageSrc    : '',
+    fileName    : 'Ser_NAVEGA_Croped.png',
     title       : 'Rota Azul',
     subtitle    : 'Acessibilidade e GPS adaptável',
     tags        : ['Acessibilidade', 'Aplicativo', '2026'],
@@ -90,7 +86,8 @@ const trabalhosItems = [
   },
   {
     id          : 'trabalho_4',
-    imageSrc    : trabalhosImg('poster_nao_olhe_para_o_ceu.png'),
+    imageSrc    : '',
+    fileName    : 'poster_nao_olhe_para_o_ceu.png',
     title       : 'Não Olhe Para o Céu',
     subtitle    : 'Animação de terror e videoclipe',
     tags        : ['Poster', 'Brutalismo', '2026'],
@@ -98,7 +95,29 @@ const trabalhosItems = [
     accentColor : '#FF0000',
     to          : '/trabalhos/trabalho_4',
   },
-]
+])
+
+async function loadTrabalhosImages() {
+  const entries = Object.entries(trabalhosImagesGlob)
+
+  const resolveByName = async (filename) => {
+    const found = entries.find(([path]) => path.endsWith(`/${filename}`))
+    return found ? await found[1]() : ''
+  }
+
+  bgGifSrc.value = await resolveByName('earthbound-bg-170-169.gif')
+
+  trabalhosItems.value = await Promise.all(
+    trabalhosItems.value.map(async (item) => ({
+      ...item,
+      imageSrc: await resolveByName(item.fileName),
+    }))
+  )
+}
+
+onMounted(() => {
+  loadTrabalhosImages()
+})
 
 /**
  * Handles selection of a work card in the grid.

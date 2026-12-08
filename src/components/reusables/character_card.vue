@@ -9,24 +9,15 @@
   >
     <div 
       class="image-wrapper"
-      :style="{ 
-        backgroundColor : imageBgColor, 
-        width           : imageSize, 
-        height          : imageSize,
-        minWidth        : imageSize,
-        minHeight       : imageSize,
-        maxWidth        : imageSize,
-        maxHeight       : imageSize,
-        borderRadius    : imageShape === 'circle' ? '50%' : '20px',
-        borderColor     : imageOutlineColor,
-        borderWidth     : imageOutlineWidth
-      }"
+      :class="{ 'is-border-contained': makeBorderContain }"
+      :style="imageWrapperStyle"
       @contextmenu="handleContextMenu"
     >
       <img 
         :src        = "image" 
         :alt        = "name" 
         class       = "character-image" 
+        :class      = "{ 'is-border-contained': makeBorderContain }"
         :draggable = "allowDrag"
         @contextmenu= "handleContextMenu"
       />
@@ -143,6 +134,14 @@ const props = defineProps({
     validator: (val) => ['circle', 'square'].includes(val)
   },
   /**
+    * Sizes and clips the border around the image's natural aspect ratio when true.
+    * @public
+    */
+  makeBorderContain: {
+    type    : Boolean,
+    default : false
+  },
+  /**
     * Background color for the image wrapper container.
     * @public
     */
@@ -191,7 +190,7 @@ const props = defineProps({
     default : '4px'
   },
   /**
-    * Custom CSS size width and height for the image wrapper.
+    * Custom CSS size (width/height for default mode, or max bound in aspect mode) for the image.
     * @public
     */
   imageSize: {
@@ -238,6 +237,35 @@ const props = defineProps({
     type: Boolean,
     default: false
   }
+});
+
+const imageWrapperStyle = computed(() => {
+  const base = {
+    backgroundColor : props.imageBgColor,
+    borderRadius    : props.imageShape === 'circle' ? '50%' : '20px',
+    borderColor     : props.imageOutlineColor,
+    borderWidth     : props.imageOutlineWidth,
+  };
+
+  if (props.makeBorderContain) {
+    return {
+      ...base,
+      display   : 'inline-flex',
+      width     : 'auto',
+      height    : 'auto',
+      maxWidth  : '100%',
+    };
+  }
+
+  return {
+    ...base,
+    width     : props.imageSize,
+    height    : props.imageSize,
+    minWidth  : props.imageSize,
+    minHeight : props.imageSize,
+    maxWidth  : props.imageSize,
+    maxHeight : props.imageSize,
+  };
 });
 
 /**
@@ -317,6 +345,14 @@ const descriptionParagraphs = computed(() => {
   box-sizing     : border-box;
 }
 
+.image-wrapper.is-border-contained {
+  display        : inline-flex;
+  width          : auto;
+  height         : auto;
+  overflow       : hidden;
+  aspect-ratio   : auto;
+}
+
 .character-image {
   width               : 100%;
   height              : 100%;
@@ -328,6 +364,14 @@ const descriptionParagraphs = computed(() => {
   -moz-user-select    : v-bind(userSelectValue);
   -ms-user-select     : v-bind(userSelectValue);
   user-select         : v-bind(userSelectValue);
+}
+
+.character-image.is-border-contained {
+  width               : auto;
+  height              : auto;
+  max-width           : 100%;
+  max-height          : v-bind(imageSize);
+  object-fit          : contain;
 }
 
 .character-card.is-vertical .image-wrapper {
@@ -391,13 +435,22 @@ const descriptionParagraphs = computed(() => {
     gap            : 20px;
   }
 
-  .image-wrapper {
+  .image-wrapper:not(.is-border-contained) {
     width          : 240px !important;
     height         : 240px !important;
     min-width      : 240px !important;
     min-height     : 240px !important;
     max-width      : 240px !important;
     max-height     : 240px !important;
+  }
+
+  .image-wrapper.is-border-contained {
+    max-width      : 240px;
+    max-height     : 240px;
+  }
+
+  .character-image.is-border-contained {
+    max-height     : 240px;
   }
 
   .character-info {

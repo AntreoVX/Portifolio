@@ -11,7 +11,8 @@
         v-if="item.type === 'image'" 
         :src="item.src" 
         :alt="item.alt || 'Gallery image'" 
-        loading="lazy" 
+        loading="lazy"
+        decoding="async"
       />
 
       <video 
@@ -21,7 +22,7 @@
         loop 
         muted 
         playsinline
-        preload="auto"
+        preload="metadata"
       ></video>
 
       <div v-if="item.caption && item.caption !== '???'" class="masonry-overlay">

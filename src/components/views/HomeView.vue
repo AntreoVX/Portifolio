@@ -4,7 +4,7 @@
     direction="down-left"
     :speed="40"
     :tile-size="200"
-    :paused="isGifPaused || !animationsEnabled"
+    :paused="!animationsEnabled || isGifPaused"
     class="view-wrapper"
   >
     <div class="main-content">
@@ -26,7 +26,7 @@
             :item-width="280"
             item-height="auto"
             :item-max-height="140"
-            :item-cursor-src="isGifPaused ? '' : menuImg('moe.gif')"
+            :item-cursor-src="animationsEnabled ? cursorSrc : ''"
             :item-cursor-size="250"
             :item-cursor-gap="-50"
             item-cursor-side="left"
@@ -46,22 +46,15 @@
  */
 
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { useI18n } from '@/composables/useI18n'
 import { useAnimations } from '@/composables/reduced_motion_check'
 import ScrollingPngBackground from '@/components/reusables/scrolling_png_background.vue'
 import AngledGifMenu from '@/components/reusables/gif_buttons_vbox.vue'
 
-const { t } = useI18n()
 const { animationsEnabled } = useAnimations()
 
 const isGifPaused = ref(false)
 let resumeTimer = null
 
-/**
- * Temporarily pauses animated GIFs while viewport or zoom changes, then resumes after a short delay.
- * @param {number} [delayMs=400] - Delay in milliseconds before re-enabling GIFs.
- * @returns {void}
- */
 function pauseGifsTemporarily(delayMs = 400) {
   isGifPaused.value = true
   if (resumeTimer) {
@@ -73,62 +66,46 @@ function pauseGifsTemporarily(delayMs = 400) {
   }, delayMs)
 }
 
-/**
- * Named resize handler so event cleanup removes the exact listener.
- * @returns {void}
- */
 function handleResize() {
   pauseGifsTemporarily(400)
 }
 
-/**
- * Glob import for menu button static and GIF assets.
- */
 const menuImagesGlob = import.meta.glob('@/assets/img/menu/*.{png,jpg,jpeg,svg,webp,gif}', {
-  eager: true,
-  import: 'default'
+  import: 'default',
 })
 
-/**
- * Resolves a menu asset filename to its Vite-bundled URL from `menuImagesGlob`.
- * @param {string} filename - Target file name inside `@/assets/img/menu/`.
- * @returns {string} Resolved asset URL, or an empty string if not found.
- */
-function menuImg(filename) {
+const urlCache = new Map()
+
+async function loadMenuImg(filename) {
+  if (!filename) return ''
+  if (urlCache.has(filename)) {
+    return urlCache.get(filename)
+  }
   const entry = Object.entries(menuImagesGlob).find(([path]) => path.endsWith(`/${filename}`))
-  return entry ? entry[1] : ''
+  const url = entry ? await entry[1]() : ''
+  urlCache.set(filename, url)
+  return url
 }
 
-const bgPatternPng = menuImg('BG_Pattern.png')
-const leftGifSrc = menuImg('hank.gif')
-const leftStaticSrc = menuImg('hank_1.png') || leftGifSrc
+const bgPatternPng = ref('')
+const leftGifSrc = ref('')
+const leftStaticSrc = ref('')
+const cursorSrc = ref('')
 
-/**
- * Active left slot source, falling back to a static image while GIFs are paused.
- * @returns {string} Image URL for the left slot.
- */
-const activeLeftSrc = computed(() => (isGifPaused.value ? leftStaticSrc : leftGifSrc))
-
-/**
- * Menu entries with GIFs cleared while paused so hidden/hover GIFs stop animating.
- * @returns {Array<Object>} Menu items for `AngledGifMenu`.
- */
-const activeMenuItems = computed(() =>
-  menuItems.map((item) => ({
-    ...item,
-    bgGifSrc: isGifPaused.value ? '' : item.bgGifSrc,
-    textGifSrc: isGifPaused.value ? '' : item.textGifSrc,
-  }))
-)
-
-const menuItems = [
+const menuItems = ref([
   {
     id           : 'trabalhos',
     label        : 'Trabalhos',
-    bgStaticSrc  : menuImg('frame_1.png'),
-    bgGifSrc     : menuImg('frame.gif'),
-    textStaticSrc: menuImg('trabalhos.gif'),
-    textGifSrc   : menuImg('trabalhos_1.gif'),
+    bgStaticSrc  : '',
+    bgGifSrc     : '',
+    textStaticSrc: '',
+    textGifSrc   : '',
+    files        : {
+      bgStatic  : 'frame_1.png',
+      bgGif     : 'frame.gif',
+      textStatic: 'trabalhos_1.png',
+      textGif   : 'trabalhos.gif',
+    },
     angle        : -22.5,
     cursorAngle  : 0,
     cursorOffsetY: 60,
@@ -138,10 +115,16 @@ const menuItems = [
   {
     id           : 'artes',
     label        : 'Artes',
-    bgStaticSrc  : menuImg('frame_1.png'),
-    bgGifSrc     : menuImg('frame.gif'),
-    textStaticSrc: menuImg('artes_1.png'),
-    textGifSrc   : menuImg('artes.gif'),
+    bgStaticSrc  : '',
+    bgGifSrc     : '',
+    textStaticSrc: '',
+    textGifSrc   : '',
+    files        : {
+      bgStatic  : 'frame_1.png',
+      bgGif     : 'frame.gif',
+      textStatic: 'artes_1.png',
+      textGif   : 'artes.gif',
+    },
     angle        : 0,
     cursorAngle  : 0,
     cursorOffsetY: 60,
@@ -151,10 +134,16 @@ const menuItems = [
   {
     id           : 'encomendas',
     label        : 'Encomendas',
-    bgStaticSrc  : menuImg('frame_1.png'),
-    bgGifSrc     : menuImg('frame.gif'),
-    textStaticSrc: menuImg('encomendas_1.png'),
-    textGifSrc   : menuImg('encomendas.gif'),
+    bgStaticSrc  : '',
+    bgGifSrc     : '',
+    textStaticSrc: '',
+    textGifSrc   : '',
+    files        : {
+      bgStatic  : 'frame_1.png',
+      bgGif     : 'frame.gif',
+      textStatic: 'encomendas_1.png',
+      textGif   : 'encomendas.gif',
+    },
     angle        : 22.5,
     cursorAngle  : 0,
     cursorOffsetY: 70,
@@ -164,27 +153,86 @@ const menuItems = [
   {
     id           : 'sobre_mim',
     label        : 'Sobre Mim',
-    bgStaticSrc  : menuImg('frame_1.png'),
-    bgGifSrc     : menuImg('frame.gif'),
-    textStaticSrc: menuImg('sobre_mim_1.png'),
-    textGifSrc   : menuImg('sobre_mim.gif'),
+    bgStaticSrc  : '',
+    bgGifSrc     : '',
+    textStaticSrc: '',
+    textGifSrc   : '',
+    files        : {
+      bgStatic  : 'frame_1.png',
+      bgGif     : 'frame.gif',
+      textStatic: 'sobre_mim_1.png',
+      textGif   : 'sobre_mim.gif',
+    },
     angle        : 40,
     cursorAngle  : -12,
     cursorOffsetY: 90,
     pointer      : true,
     to           : '/about',
   },
-]
+])
 
-/**
- * Handles selection of a menu item emitted by `AngledGifMenu`.
- * @param {Object} item - The selected menu item configuration object.
- */
+const activeLeftSrc = computed(() =>
+  !animationsEnabled.value ? leftStaticSrc.value || leftGifSrc.value : leftGifSrc.value
+)
+
+const activeMenuItems = computed(() =>
+  menuItems.value.map((item) => ({
+    ...item,
+    bgGifSrc: animationsEnabled.value ? item.bgGifSrc : '',
+    textGifSrc: animationsEnabled.value ? item.textGifSrc : '',
+  }))
+)
+
+async function initHomeAssets() {
+  // Load above-the-fold static assets and left character first
+  const [pattern, staticLeft, animLeft, cursor] = await Promise.all([
+    loadMenuImg('BG_Pattern.png'),
+    loadMenuImg('hank_1.png'),
+    loadMenuImg('hank.gif'),
+    loadMenuImg('moe.gif'), 
+  ])
+
+  bgPatternPng.value = pattern
+  leftStaticSrc.value = staticLeft
+  leftGifSrc.value = animLeft
+  cursorSrc.value = cursor
+
+  // Resolve static button images first, then animated button images
+  menuItems.value = await Promise.all(
+    menuItems.value.map(async (item) => {
+      const [bgStaticSrc, textStaticSrc] = await Promise.all([
+        loadMenuImg(item.files.bgStatic),
+        loadMenuImg(item.files.textStatic),
+      ])
+      return {
+        ...item,
+        bgStaticSrc,
+        textStaticSrc,
+      }
+    })
+  )
+
+  menuItems.value = await Promise.all(
+    menuItems.value.map(async (item) => {
+      const [bgGifSrc, textGifSrc] = await Promise.all([
+        loadMenuImg(item.files.bgGif),
+        loadMenuImg(item.files.textGif),
+      ])
+      return {
+        ...item,
+        bgGifSrc,
+        textGifSrc,
+      }
+    })
+  )
+}
+
 function handleMenuSelect(item) {
   console.log('Selected menu item:', item.id)
 }
 
 onMounted(() => {
+  initHomeAssets()
   window.addEventListener('resize', handleResize, { passive: true })
 })
 

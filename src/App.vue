@@ -1,9 +1,5 @@
 <template>
-  <div v-if="!isAppReady" class="loading-screen">
-    <p>Loading...</p>
-  </div>
-
-  <div v-else class="app-container" :class="{ 'has-sidenav': !isHomePage }">
+  <div class="app-container" :class="{ 'has-sidenav': !isHomePage }">
     <SideNav
       v-if="!isHomePage"
       :brand-image="logo"
@@ -29,10 +25,9 @@
  * @file        App.vue
  * @brief       Main application root component
  */
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAnimations } from '@/composables/reduced_motion_check'
-import { preloadImageUrls } from '@/utils/preloadImages'
 
 import SideNav from '@/components/reusables/side_navigation.vue'
 import logo from '@/assets/img/menu/logo.gif'
@@ -56,9 +51,6 @@ function navBarIcons(filename) {
 
 const route = useRoute()
 const { animationsEnabled, setAnimationsEnabled } = useAnimations()
-
-const assetsLoaded = ref(false)
-const isAppReady = computed(() => assetsLoaded.value)
 
 const isHomePage = computed(() => {
   return route.path === '/' || route.name === 'home' || route.name === 'Home'
@@ -92,15 +84,6 @@ const navItems = computed(() => [
   },
 ])
 
-const menuImagesGlob = import.meta.glob('@/assets/img/menu/*.{png,jpg,jpeg,svg,webp,gif}', {
-  eager: true,
-  import: 'default',
-})
-
-function getPreloadUrls() {
-  return Object.values(menuImagesGlob)
-}
-
 const handleAnimationToggle = (value) => {
   setAnimationsEnabled(!value)
 }
@@ -114,11 +97,6 @@ watch(
   },
   { immediate: true }
 )
-
-onMounted(async () => {
-  await preloadImageUrls(getPreloadUrls())
-  assetsLoaded.value = true
-})
 </script>
 
 <style>

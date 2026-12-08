@@ -5,6 +5,7 @@
         :name="aboutData.name"
         :description="aboutData.description"
         :image="aboutData.image"
+        :make-border-contain="true"
         orientation="vertical"
         imageSize="340px"
         imagePadding="0"
@@ -23,15 +24,12 @@
  */
 
 import { computed } from 'vue'
-import { useI18n } from '@/composables/useI18n'
 import CharacterCard from '@/components/reusables/character_card.vue'
 import aboutImage from '@/assets/img/meta/foto_minha.jpg'
 
 defineOptions({
   name: 'AboutView'
 })
-
-const { t } = useI18n()
 
 const aboutData = computed(() => ({
   name: "Anthony Souza",

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 /**
  * @file        gif_button.vue
- * @brief       Interactive button component that swaps static and animated GIF layers on hover or focus.
+ * @brief       Interactive button component that swaps static and animated GIF layers on hover/focus, and stays always animated on mobile.
  * @displayName GIF Menu Button
  */
 
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter, type RouteLocationRaw } from 'vue-router';
 
 interface Props {
@@ -63,7 +63,31 @@ const emit = defineEmits<{
 
 const router = useRouter();
 const isHovered = ref(false);
+const isMobile = ref(false);
 const hoverNonce = ref(0);
+
+let mediaQuery: MediaQueryList | null = null;
+
+function updateIsMobile() {
+  if (typeof window === 'undefined') return;
+  isMobile.value = mediaQuery ? mediaQuery.matches : window.innerWidth <= 768;
+  if (isMobile.value) {
+    isHovered.value = false;
+  }
+}
+
+onMounted(() => {
+  if (typeof window === 'undefined') return;
+  mediaQuery = window.matchMedia('(max-width: 768px)');
+  updateIsMobile();
+  mediaQuery.addEventListener('change', updateIsMobile);
+});
+
+onBeforeUnmount(() => {
+  if (mediaQuery) {
+    mediaQuery.removeEventListener('change', updateIsMobile);
+  }
+});
 
 /**
  * Normalizes numeric or string dimension values into CSS size strings.
@@ -83,7 +107,7 @@ function toCssSize(val: string | number, fallback: string) {
  */
 function resolveGifSrc(gifSrc?: string) {
   if (!gifSrc) return '';
-  if (!props.restartOnHover) return gifSrc;
+  if (!props.restartOnHover || isMobile.value) return gifSrc;
   const sep = gifSrc.includes('?') ? '&' : '?';
   return `${gifSrc}${sep}v=${hoverNonce.value}`;
 }
@@ -95,7 +119,7 @@ function resolveGifSrc(gifSrc?: string) {
 function handleEnter() {
   if (props.disabled) return;
   isHovered.value = true;
-  if (props.restartOnHover) {
+  if (props.restartOnHover && !isMobile.value) {
     hoverNonce.value += 1;
   }
 }
@@ -128,9 +152,11 @@ function handleClick(event: MouseEvent) {
   }
 }
 
-const showBgGif = computed(() => Boolean(!props.disabled && isHovered.value && props.bgGifSrc));
-const showTextGif = computed(() => Boolean(!props.disabled && isHovered.value && props.textGifSrc));
-const showCursorGif = computed(() => Boolean(!props.disabled && isHovered.value && props.cursorSrc));
+const isAnimActive = computed(() => !props.disabled && (isHovered.value || isMobile.value));
+
+const showBgGif = computed(() => Boolean(isAnimActive.value && props.bgGifSrc));
+const showTextGif = computed(() => Boolean(isAnimActive.value && props.textGifSrc));
+const showCursorGif = computed(() => Boolean(!props.disabled && isHovered.value && !isMobile.value && props.cursorSrc));
 
 const activeBgGifSrc = computed(() => resolveGifSrc(props.bgGifSrc));
 const activeTextGifSrc = computed(() => resolveGifSrc(props.textGifSrc));
@@ -167,6 +193,7 @@ const buttonStyle = computed(() => ({
     :aria-label="label"
     @mouseenter="handleEnter"
     @mouseleave="handleLeave"
+    @pointerleave="handleLeave"
     @focus="handleEnter"
     @blur="handleLeave"
     @click="handleClick"
@@ -174,16 +201,16 @@ const buttonStyle = computed(() => ({
     <span class="layer layer-bg" aria-hidden="true">
       <img
         v-if="bgStaticSrc"
+        v-show="!showBgGif"
         :src="bgStaticSrc"
-        :class="{ 'is-hidden': showBgGif }"
         alt=""
         draggable="false"
         decoding="async"
       />
       <img
-        v-if="bgGifSrc"
+        v-if="activeBgGifSrc"
+        v-show="showBgGif"
         :src="activeBgGifSrc"
-        :class="{ 'is-hidden': !showBgGif }"
         alt=""
         draggable="false"
         decoding="async"
@@ -193,16 +220,16 @@ const buttonStyle = computed(() => ({
     <span class="layer layer-text">
       <img
         v-if="textStaticSrc"
+        v-show="!showTextGif"
         :src="textStaticSrc"
-        :class="{ 'is-hidden': showTextGif }"
         :alt="label"
         draggable="false"
         decoding="async"
       />
       <img
-        v-if="textGifSrc"
+        v-if="activeTextGifSrc"
+        v-show="showTextGif"
         :src="activeTextGifSrc"
-        :class="{ 'is-hidden': !showTextGif }"
         :alt="label"
         draggable="false"
         decoding="async"
@@ -210,9 +237,8 @@ const buttonStyle = computed(() => ({
     </span>
 
     <img
-      v-if="cursorSrc"
+      v-if="showCursorGif && cursorSrc"
       class="side-cursor"
-      :class="{ 'is-hidden': !showCursorGif }"
       :src="cursorSrc"
       alt=""
       aria-hidden="true"
@@ -243,7 +269,6 @@ const buttonStyle = computed(() => ({
 .gif-menu-btn:not(:disabled):hover,
 .gif-menu-btn:not(:disabled):focus-visible {
   transform           : rotate(var(--btn-angle, 0deg)) scale(1.04);
-  will-change         : transform;
   outline             : none;
 }
 
@@ -271,10 +296,6 @@ const buttonStyle = computed(() => ({
   max-width           : var(--btn-max-width, 100%);
   max-height          : var(--btn-max-height, 100%);
   object-fit          : contain;
-}
-
-.is-hidden {
-  display             : none;
 }
 
 .layer-bg {
@@ -317,7 +338,6 @@ const buttonStyle = computed(() => ({
   transform           : translate3d(var(--cursor-offset-x, 0px), calc(-50% + var(--cursor-offset-y, 0px)), 0)
                         rotate(var(--cursor-angle, 0deg))
                         scale(calc(var(--cursor-scale, 1) / 1.04));
-  will-change         : transform;
 }
 
 @media (max-width: 768px) {

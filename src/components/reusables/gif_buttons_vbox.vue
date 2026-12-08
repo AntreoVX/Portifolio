@@ -170,8 +170,8 @@ function getOffsetX(item: GifMenuItem, index: number) {
 .menu-item:hover,
 .menu-item:focus-within {
   transform           : translate3d(calc(var(--item-offset-x, 0px) + 6px), 0, 0);
-  will-change         : transform;
 }
+
 @media (max-width: 768px) {
   .angled-gif-menu {
     display           : block;
@@ -190,7 +190,6 @@ function getOffsetX(item: GifMenuItem, index: number) {
     max-width         : 240px;
     height            : auto;
     transform         : none;
-    will-change       : auto;
   }
 }
 </style>
